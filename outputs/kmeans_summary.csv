@@ -1,0 +1,2 @@
+epochs,converged,train_seconds,assignment_seconds,mean_sq_l2,sse,nonempty_buckets,utilization,min_bucket,median_bucket,max_bucket
+25,0,3306.5286346,1.9582908,0.113265885833,5663.29429165,1000,1,1,49,145
