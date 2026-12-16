@@ -1,0 +1,3 @@
+method,epochs,train_seconds,loss,sse,nonempty_buckets,utilization,total_revivals,batch_size,eta_max,eta_min,revival_interval
+emeans,25,187.477237,0.112282384205,5614.11921024,1000,1,428,2048,0.1,0.1,5
+emeans_no_revival,25,128.858142,0.116129255487,5806.46277433,1000,1,0,2048,0.1,0.1,0

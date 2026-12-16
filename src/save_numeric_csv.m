@@ -5,10 +5,13 @@ function save_numeric_csv(path, header, values)
     if ~isempty(header)
         fprintf(fid, '%s\n', header);
     end
-    fmt = [repmat('%.12g,', 1, size(values,2)-1), '%.12g\n'];
     for first = 1:1024:size(values,1)
         rows = first:min(first+1023,size(values,1));
-        fprintf(fid, fmt, double(values(rows,:)'));
+        text = num2str(double(values(rows,:)), '%.12g,');
+        for row = 1:size(text,1)
+            line = strrep(text(row,:), ' ', '');
+            fprintf(fid, '%s\n', line(1:end-1));
+        end
     end
     status = fclose(fid);
     assert(status == 0);

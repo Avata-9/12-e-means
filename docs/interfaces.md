@@ -18,6 +18,6 @@
 
 ## B、C、D 对接草案
 
-- B 复用 `X_train` 和 A 的 `centers_init`，导出 `centers_emeans.csv`。无复活对照建议使用 `centers_emeans_no_revival.csv`。两份中心文件沿用 A 的列数、无表头约定和桶号规则。收敛记录建议保留 A 的六列，再加入 `revival_count`，单独保存有／无复活两组。每轮 loss 用全量训练集评估，训练耗时排除额外的评估和文件写入。
+- B 复用 `X_train` 和 A 的 `centers_init`，导出 `centers_emeans.csv` 与 `centers_emeans_no_revival.csv`，并提供同名 MAT 文件。两份中心文件沿用 A 的列数、无表头约定和桶号规则。`emeans_loss.csv`、`emeans_no_revival_loss.csv` 保留 A 的六列并加入 `revival_count`；每轮 loss 和利用率用全量训练集评估，训练耗时排除额外评估和文件写入。`emeans_summary.csv` 提供最终利用率与累计复活次数，`emeans_tuning.csv` 和 `loss_epoch_comparison.csv` 分别用于调参依据和 A/B 曲线。算法、字段和复现命令见 [B 部分说明](part-b.md)。
 - C 对每套中心用平方 L2 做分桶、选桶和桶内精排。两套索引使用同一份 `X_test` 和同一份 gallery 暴力 Top-10 作为真值。`recall_curve.csv` 建议每行记录 `method,n_probe,recall_at_10`，`n_probe` 取 1、5、10、20、50，Recall@10 用 0 到 1 的小数表示。有／无复活的结果使用不同的 `method` 值，便于与中心利用率对应。
 - D 通过 `split` 与 `row_id` 取原图，用桶偏移表生成相册。查询演示使用 C 给出的测试行号、扫描桶号列表、IVF 与暴力检索的 Top-10 训练行号和耗时。速度、收敛、召回率图分别读取相应的实验记录。
