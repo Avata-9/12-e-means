@@ -5,6 +5,13 @@
 !/outputs/initial_center_rows.csv
 !/outputs/kmeans_loss.csv
 !/outputs/kmeans_summary.csv
+!/outputs/emeans_loss.csv
+!/outputs/emeans_no_revival_loss.csv
+!/outputs/emeans_summary.csv
+!/outputs/emeans_tuning.csv
+!/outputs/loss_epoch_comparison.csv
+!/outputs/emeans_tuning/
+!/outputs/emeans_tuning/*_loss.csv
 *.mat
 *.npy
 *.npz
